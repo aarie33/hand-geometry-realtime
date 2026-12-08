@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111416" />
+    <title>Handform — Hologram Studio</title>
+  </head>
+  <body>
+    <main class="app">
+      <div class="stage" aria-label="Tampilan kamera dan hologram 3D">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="stage-tone"></div>
+        <canvas id="skeleton" aria-hidden="true"></canvas>
+        <div id="three-layer" aria-hidden="true"></div>
+        <div class="frame-corner top-left"></div>
+        <div class="frame-corner bottom-left"></div>
+      </div>
+
+      <div id="hand-cursor" class="hand-cursor" hidden aria-hidden="true"><span></span></div>
+
+      <nav class="palette" aria-label="Pilihan bangun 3D">
+        <p class="palette-label">BENTUK</p>
+        <button class="shape-button" type="button" data-shape="cube" aria-label="Tampilkan kubus" aria-pressed="false">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5 41 14v20L24 43 7 34V14L24 5Z M7 14l17 9 17-9 M24 23v20" /></svg>
+          <span>KUBUS</span>
+        </button>
+        <button class="shape-button" type="button" data-shape="sphere" aria-label="Tampilkan bola" aria-pressed="false">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="18" /><ellipse cx="24" cy="24" rx="8" ry="18" /><path d="M6 24h36 M10 13c8 5 20 5 28 0 M10 35c8-5 20-5 28 0" /></svg>
+          <span>BOLA</span>
+        </button>
+        <button class="shape-button" type="button" data-shape="cylinder" aria-label="Tampilkan tabung" aria-pressed="false">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6" /><path d="M8 10v27c0 3.3 7.2 6 16 6s16-2.7 16-6V10 M8 37c0-3.3 7.2-6 16-6s16 2.7 16 6" /></svg>
+          <span>TABUNG</span>
+        </button>
+        <button class="shape-button" type="button" data-shape="pyramid" aria-label="Tampilkan piramida segitiga" aria-pressed="false">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 5 35l19 9 19-9L24 4Z M24 4v40 M5 35l19-8 19 8" /></svg>
+          <span>PIRAMIDA</span>
+        </button>
+        <div class="palette-rule"></div>
+        <button id="clear-button" class="shape-button clear-button" type="button" aria-label="Hapus bangun" disabled>
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 12 36 36 M36 12 12 36" /></svg>
+          <span>HAPUS</span>
+        </button>
+      </nav>
+
+      <section class="guide" aria-label="Panduan gesture">
+        <div id="hint" class="guide-status" role="status">Aktifkan kamera untuk mulai</div>
+        <ol>
+          <li><span>PILIH</span><p>Telunjuk ke ikon, lalu jepit untuk klik.</p></li>
+          <li><span>ZOOM</span><p>Dua telapak terbuka: renggangkan untuk besar, rapatkan untuk kecil.</p></li>
+          <li><span>PUTAR</span><p>Putar dua tangan terbuka searah atau berlawanan jarum jam.</p></li>
+          <li><span>GESER</span><p>Gerakkan satu telapak terbuka pelan ke kiri/kanan. Sentuh tepi untuk pecahkan.</p></li>
+          <li><span>SWIPE</span><p>Sapu cepat satu telapak terbuka dari luar melewati bangun.</p></li>
+          <li><span>HAPUS</span><p>Klik X untuk hapus bangun.</p></li>
+        </ol>
+      </section>
+
+      <div id="start-screen" class="start-screen">
+        <div class="start-card">
+          <div class="start-symbol" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="start-label">HANDFORM / HOLOGRAM STUDIO</p>
+          <h1>Bentuk 3D<br />di depan lo.</h1>
+          <p>Kamera membaca gerakan tangan langsung di browser. Izinkan akses untuk memilih bentuk dan mengatur ukurannya di udara.</p>
+          <button id="start-button" type="button">Aktifkan kamera <span aria-hidden="true">↗</span></button>
+          <small id="start-error" role="alert"></small>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
