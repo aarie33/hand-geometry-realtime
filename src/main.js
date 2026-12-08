@@ -526,12 +526,12 @@ startButton.addEventListener('click', async () => {
     video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
     await video.play();
     startButton.firstChild.textContent = 'Memuat model tangan ';
-    const vision = await FilesetResolver.forVisionTasks('/wasm');
+    const vision = await FilesetResolver.forVisionTasks(`${import.meta.env.BASE_URL}wasm`);
     const gl = renderer.getContext();
     const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
     const rendererName = debugInfo && gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
     const options = {
-      baseOptions: { modelAssetPath: '/models/hand_landmarker.task', delegate: /SwiftShader|llvmpipe|Software/i.test(rendererName ?? '') ? 'CPU' : 'GPU' },
+      baseOptions: { modelAssetPath: `${import.meta.env.BASE_URL}models/hand_landmarker.task`, delegate: /SwiftShader|llvmpipe|Software/i.test(rendererName ?? '') ? 'CPU' : 'GPU' },
       runningMode: 'VIDEO',
       numHands: 2,
     };
